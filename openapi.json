@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MarineTraffic API",
-    "version": "2026-11-28",
+    "version": "2026-12-02",
     "description": "Vessel and port data from MarineTraffic: search vessels by name, IMO or MMSI; vessel particulars; latest AIS position and voyage (destination, ETA); port search and details; and the ships in or near a port.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/marinetraffic",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -25,7 +25,7 @@
       "get": {
         "operationId": "ports",
         "summary": "Ports",
-        "description": "Ports, anchorages and offshore terminals whose name or UN/LOCODE matches the text, in the site's relevance order (the site returns at most about 12 matches). Each row has the port id, name, type, country, UN/LOCODE, coordinates, size and the name or code it matched on.\n\nEach successful request uses 5 credits.",
+        "description": "Ports, anchorages and offshore terminals whose name or UN/LOCODE matches the text, in relevance order.\n\nAt most about 12 matches.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -630,7 +630,7 @@
       "get": {
         "operationId": "portsVesselsByPort",
         "summary": "Port Vessels",
-        "description": "Ships currently in or near a port: every vessel the live map shows within radius_km of the port's position, nearest first, including anonymous satellite positions (name \"[SAT-AIS]\", `ref` null), with position, distance, speed, course, heading, AIS destination, size, deadweight and the age of the position. `complete` is false only if part of the area could not be read; `map_requests` is how many map tiles were read.\n\nEach successful request uses 5 credits.",
+        "description": "Ships currently in or near a port: every vessel on the live map within radius_km of the port, nearest first.\n\nIncludes anonymous satellite positions (name \"[SAT-AIS]\", `ref` null). `complete` is false only if part of the area could not be read.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -1100,7 +1100,7 @@
       "get": {
         "operationId": "track",
         "summary": "Track",
-        "description": "From free text to the live picture. kind=vessel: resolves an IMO, MMSI or exact vessel name and returns the vessel's details (`vessel`) and latest position with voyage (`position`). kind=port: resolves a UN/LOCODE or exact port name and returns the port's details (`port`) and the nearest vessels within 5 km (`vessels`, nearest first). `resolved` says what the text was resolved to. A name matching several vessels or ports is refused as ambiguous, with the candidates listed in the error.\n\nEach successful request uses 5 credits.",
+        "description": "Resolves a vessel or a port from free text and returns its details with the live picture (vessel position, or nearest vessels).\n\nkind=vessel takes an IMO, MMSI or exact vessel name and returns `vessel` and `position`. kind=port takes a UN/LOCODE or exact port name and returns `port` and the nearest vessels within 5 km (`vessels`, nearest first). `resolved` says what the text was resolved to. A name matching several vessels or ports is refused as ambiguous, with the candidates listed in the error.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -1680,7 +1680,7 @@
       "get": {
         "operationId": "vessels",
         "summary": "Vessels",
-        "description": "Vessels whose name (current or former), IMO or MMSI matches the text, in the site's relevance order (at most 12; use a fuller name or the IMO/MMSI to reach a specific vessel). Each row carries the vessel's particulars: ship id, IMO, MMSI, call sign, flag, type, market, size class, length and width, plus the name or number it matched on.\n\nEach successful request uses 5 credits.",
+        "description": "Vessels whose name (current or former), IMO or MMSI matches the text, in relevance order.\n\nAt most 12 matches; use a fuller name or the IMO/MMSI to reach a specific vessel.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -2055,7 +2055,7 @@
       "get": {
         "operationId": "vesselsByImo",
         "summary": "Vessel",
-        "description": "Registry details of one vessel: name, AIS name, IMO, MMSI, call sign, flag, type, AIS type, commercial market and size class, length and width, AIS class, home port and the site's summary sentence. Build year is not public and is not returned.\n\nEach successful request uses 5 credits.",
+        "description": "Registry details of one vessel by IMO, MMSI or ship id: names, flag, type, size, call sign and home port.\n\nBuild year is not public and is not returned.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
@@ -2316,7 +2316,7 @@
       "get": {
         "operationId": "vesselsPositionByImo",
         "summary": "Vessel Position",
-        "description": "Latest AIS position of one vessel (latitude/longitude, speed in knots, course, heading, rate of turn, draught, navigational status, sea area, report time in UTC and its age, reception type) with its voyage: destination reported over AIS, ETA, progress, departure port and time, arrival port and time (actual once arrived, else estimated).\n\nEach successful request uses 5 credits.",
+        "description": "Latest AIS position of one vessel with its current voyage (destination, ETA, departure and arrival).\n\nArrival time is actual once arrived, else estimated.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {

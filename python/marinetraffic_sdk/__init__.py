@@ -52,9 +52,9 @@ class MarinetrafficClient:
     def ports(self, *, query: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
         Ports, anchorages and offshore terminals whose name or UN/LOCODE matches the text,
-        in the site's relevance order (the site returns at most about 12 matches). Each row
-        has the port id, name, type, country, UN/LOCODE, coordinates, size and the name or
-        code it matched on.
+        in relevance order.
+
+        At most about 12 matches.
 
         Each successful request uses 5 credits.
 
@@ -86,12 +86,11 @@ class MarinetrafficClient:
 
     def ports_vessels_by_port(self, *, port: str, radius_km: Optional[float] = None, vessel_type: Optional[str] = None, moving: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
-        Ships currently in or near a port: every vessel the live map shows within radius_km
-        of the port's position, nearest first, including anonymous satellite positions (name
-        "[SAT-AIS]", `ref` null), with position, distance, speed, course, heading, AIS
-        destination, size, deadweight and the age of the position. `complete` is false only
-        if part of the area could not be read; `map_requests` is how many map tiles were
-        read.
+        Ships currently in or near a port: every vessel on the live map within radius_km of
+        the port, nearest first.
+
+        Includes anonymous satellite positions (name "[SAT-AIS]", `ref` null). `complete` is
+        false only if part of the area could not be read.
 
         Each successful request uses 5 credits.
 
@@ -113,12 +112,14 @@ class MarinetrafficClient:
 
     def track(self, *, query: Optional[str] = None, kind: Optional[str] = None, nearby: Optional[int] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
-        From free text to the live picture. kind=vessel: resolves an IMO, MMSI or exact
-        vessel name and returns the vessel's details (`vessel`) and latest position with
-        voyage (`position`). kind=port: resolves a UN/LOCODE or exact port name and returns
-        the port's details (`port`) and the nearest vessels within 5 km (`vessels`, nearest
-        first). `resolved` says what the text was resolved to. A name matching several
-        vessels or ports is refused as ambiguous, with the candidates listed in the error.
+        Resolves a vessel or a port from free text and returns its details with the live
+        picture (vessel position, or nearest vessels).
+
+        kind=vessel takes an IMO, MMSI or exact vessel name and returns `vessel` and
+        `position`. kind=port takes a UN/LOCODE or exact port name and returns `port` and
+        the nearest vessels within 5 km (`vessels`, nearest first). `resolved` says what the
+        text was resolved to. A name matching several vessels or ports is refused as
+        ambiguous, with the candidates listed in the error.
 
         Each successful request uses 5 credits.
 
@@ -133,11 +134,10 @@ class MarinetrafficClient:
 
     def vessels(self, *, query: Optional[str] = None, limit: Optional[int] = None, offset: Optional[int] = None, undefined: Optional[str] = None, undefined: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
-        Vessels whose name (current or former), IMO or MMSI matches the text, in the site's
-        relevance order (at most 12; use a fuller name or the IMO/MMSI to reach a specific
-        vessel). Each row carries the vessel's particulars: ship id, IMO, MMSI, call sign,
-        flag, type, market, size class, length and width, plus the name or number it matched
-        on.
+        Vessels whose name (current or former), IMO or MMSI matches the text, in relevance
+        order.
+
+        At most 12 matches; use a fuller name or the IMO/MMSI to reach a specific vessel.
 
         Each successful request uses 5 credits.
 
@@ -153,9 +153,10 @@ class MarinetrafficClient:
 
     def vessels_by_imo(self, *, imo: str, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
-        Registry details of one vessel: name, AIS name, IMO, MMSI, call sign, flag, type,
-        AIS type, commercial market and size class, length and width, AIS class, home port
-        and the site's summary sentence. Build year is not public and is not returned.
+        Registry details of one vessel by IMO, MMSI or ship id: names, flag, type, size,
+        call sign and home port.
+
+        Build year is not public and is not returned.
 
         Each successful request uses 5 credits.
 
@@ -168,11 +169,10 @@ class MarinetrafficClient:
 
     def vessels_position_by_imo(self, *, imo: str, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
-        Latest AIS position of one vessel (latitude/longitude, speed in knots, course,
-        heading, rate of turn, draught, navigational status, sea area, report time in UTC
-        and its age, reception type) with its voyage: destination reported over AIS, ETA,
-        progress, departure port and time, arrival port and time (actual once arrived, else
-        estimated).
+        Latest AIS position of one vessel with its current voyage (destination, ETA,
+        departure and arrival).
+
+        Arrival time is actual once arrived, else estimated.
 
         Each successful request uses 5 credits.
 
