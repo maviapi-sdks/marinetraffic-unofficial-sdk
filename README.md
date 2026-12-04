@@ -182,7 +182,7 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/marinetraffic`. API version 2026-12-02. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/marinetraffic`. API version 2026-12-04. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /ports`
 
@@ -232,7 +232,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-28T06:31:32.747Z",
+    "fetched_at": "2026-12-04T04:48:33.432Z",
     "age": 0
   },
   "cached": null,
@@ -300,7 +300,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-28T06:31:32.961Z",
+    "fetched_at": "2026-12-04T04:48:43.149Z",
     "age": 0
   },
   "cached": null,
@@ -353,34 +353,34 @@ Parameters:
     "moving": null,
     "complete": true,
     "map_requests": 16,
-    "count": 182,
+    "count": 190,
     "vessels": [
       {
-        "ship_id": "2721357",
-        "ref": "shipid:2721357",
-        "name": "RVE 53",
+        "ship_id": "237416",
+        "ref": "shipid:237416",
+        "name": "RVE54",
         "flag_code": "NL",
-        "vessel_type": "cargo",
-        "latitude": 51.948727,
-        "longitude": 4.1489549,
-        "distance_km": 0.78,
+        "vessel_type": "tug_special",
+        "latitude": 51.948948,
+        "longitude": 4.1484466,
+        "distance_km": 0.77,
         "speed_knots": 0,
-        "course": null,
+        "course": 166,
         "heading": null,
         "destination": null,
-        "length_m": 69,
-        "width_m": 7,
+        "length_m": 10,
+        "width_m": 3,
         "dwt": null,
-        "position_age_minutes": 2,
-        "timestamp": "2026-11-28T06:29:00.000Z"
+        "position_age_minutes": 72,
+        "timestamp": "2026-12-04T03:36:00.000Z"
       }
     ],
     "pagination": {
-      "count": 182,
+      "count": 190,
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-28T06:31:33.947Z",
+    "fetched_at": "2026-12-04T04:48:55.734Z",
     "age": 0
   },
   "cached": null,
@@ -456,39 +456,39 @@ Parameters:
       "imo": "9811000",
       "mmsi": "636026627",
       "ship_id": "5630138",
-      "latitude": 22.069181,
-      "longitude": 114.51392,
-      "speed_knots": 18.7,
-      "course": 194,
-      "heading": 195,
-      "rate_of_turn": 0,
-      "draught_m": 15.2,
+      "latitude": 6.0854917,
+      "longitude": 95.398323,
+      "speed_knots": 20.2,
+      "course": 288,
+      "heading": 286,
+      "rate_of_turn": -2,
+      "draught_m": 15.6,
       "status": "Underway using Engine",
-      "area": "South China",
-      "timestamp": "2026-11-28T06:29:11.000Z",
-      "position_age_minutes": 2,
+      "area": "Malacca Strait",
+      "timestamp": "2026-12-04T04:44:46.000Z",
+      "position_age_minutes": 4,
       "received_by": "Roaming",
       "in_range": true,
-      "destination": "SGSGP",
-      "eta": "2026-12-01T02:00:00.000Z",
-      "voyage_progress_pct": 2.34,
+      "destination": "LKCMB",
+      "eta": "2026-12-06T12:00:00.000Z",
+      "voyage_progress_pct": 38.65,
       "departure_port": {
-        "port_id": "1006",
-        "name": "YANTIAN",
-        "unlocode": "CNYTN",
-        "country_code": "CN"
-      },
-      "departure_time": "2026-11-28T03:51:00.000Z",
-      "arrival_port": {
         "port_id": "290",
         "name": "SINGAPORE",
         "unlocode": "SGSIN",
         "country_code": "SG"
       },
-      "arrival_time": "2026-12-01T02:00:00.000Z",
+      "departure_time": "2026-12-02T19:13:00.000Z",
+      "arrival_port": {
+        "port_id": "1272",
+        "name": "COLOMBO",
+        "unlocode": "LKCMB",
+        "country_code": "LK"
+      },
+      "arrival_time": "2026-12-06T12:00:00.000Z",
       "arrival_time_kind": "estimated"
     },
-    "fetched_at": "2026-11-28T06:31:34.224Z",
+    "fetched_at": "2026-12-04T04:48:55.747Z",
     "age": 0
   },
   "cached": null,
@@ -556,7 +556,7 @@ Parameters:
       "has_more": false,
       "next_cursor": null
     },
-    "fetched_at": "2026-11-28T06:31:33.151Z",
+    "fetched_at": "2026-12-04T04:48:44.308Z",
     "age": 0
   },
   "cached": null,
@@ -616,7 +616,7 @@ Parameters:
     "home_port": null,
     "url": "https://www.marinetraffic.com/en/ais/details/ships/shipid:5630138",
     "summary": "EVER GIVEN (IMO: 9811000) is a Container Ship and is sailing under the flag of Liberia. Her length overall (LOA) is 399.94 meters and her width is 59 meters.",
-    "fetched_at": "2026-11-28T06:31:33.414Z",
+    "fetched_at": "2026-12-04T04:48:44.949Z",
     "age": 0
   },
   "cached": null,
@@ -653,38 +653,38 @@ Parameters:
     "imo": "9811000",
     "mmsi": "636026627",
     "ship_id": "5630138",
-    "latitude": 22.069181,
-    "longitude": 114.51392,
-    "speed_knots": 18.7,
-    "course": 194,
-    "heading": 195,
-    "rate_of_turn": 0,
-    "draught_m": 15.2,
+    "latitude": 6.0854917,
+    "longitude": 95.398323,
+    "speed_knots": 20.2,
+    "course": 288,
+    "heading": 286,
+    "rate_of_turn": -2,
+    "draught_m": 15.6,
     "status": "Underway using Engine",
-    "area": "South China",
-    "timestamp": "2026-11-28T06:29:11.000Z",
-    "position_age_minutes": 2,
+    "area": "Malacca Strait",
+    "timestamp": "2026-12-04T04:44:46.000Z",
+    "position_age_minutes": 4,
     "received_by": "Roaming",
     "in_range": true,
-    "destination": "SGSGP",
-    "eta": "2026-12-01T02:00:00.000Z",
-    "voyage_progress_pct": 2.34,
+    "destination": "LKCMB",
+    "eta": "2026-12-06T12:00:00.000Z",
+    "voyage_progress_pct": 38.65,
     "departure_port": {
-      "port_id": "1006",
-      "name": "YANTIAN",
-      "unlocode": "CNYTN",
-      "country_code": "CN"
-    },
-    "departure_time": "2026-11-28T03:51:00.000Z",
-    "arrival_port": {
       "port_id": "290",
       "name": "SINGAPORE",
       "unlocode": "SGSIN",
       "country_code": "SG"
     },
-    "arrival_time": "2026-12-01T02:00:00.000Z",
+    "departure_time": "2026-12-02T19:13:00.000Z",
+    "arrival_port": {
+      "port_id": "1272",
+      "name": "COLOMBO",
+      "unlocode": "LKCMB",
+      "country_code": "LK"
+    },
+    "arrival_time": "2026-12-06T12:00:00.000Z",
     "arrival_time_kind": "estimated",
-    "fetched_at": "2026-11-28T06:31:33.773Z",
+    "fetched_at": "2026-12-04T04:48:47.742Z",
     "age": 0
   },
   "cached": null,
