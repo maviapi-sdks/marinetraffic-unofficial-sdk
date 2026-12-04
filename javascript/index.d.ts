@@ -29,9 +29,26 @@ export interface PortsParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface PortsByPortParams {
@@ -39,7 +56,12 @@ export interface PortsByPortParams {
    * UN/LOCODE (e.g. NLRTM) or MarineTraffic port id (e.g. 2036, the port_id of /ports)
    */
   "port": string;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface PortsVesselsByPortParams {
@@ -69,9 +91,26 @@ export interface PortsVesselsByPortParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface TrackParams {
@@ -87,7 +126,12 @@ export interface TrackParams {
    * kind=port: how many nearby vessels to include (0 to 50)
    */
   "nearby"?: number;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface VesselsParams {
@@ -103,9 +147,26 @@ export interface VesselsParams {
    * Rows to skip before the page starts (default 0)
    */
   "offset"?: number;
-  undefined?: string;
-  undefined?: string;
-  undefined?: string;
+  /**
+   * Row fields to keep in a list answer, comma separated (at most 50). A dot reaches
+   * into an object, or into each object of an array (venue.city). A name no row has is a
+   * 400 that lists the fields a row has
+   */
+  "fields"?: string;
+  /**
+   * pagination.next_cursor of the previous page, sent with the same other params: the
+   * next page of the same stored copy of the list, so a walk never skips or repeats a
+   * row when the cache refreshes or the site reorders. A cursor for other params is 400
+   * invalid_cursor; a copy that is gone is 410 cursor_expired (start again without
+   * cursor)
+   */
+  "cursor"?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface VesselsByImoParams {
@@ -114,7 +175,12 @@ export interface VesselsByImoParams {
    * vessels with no IMO)
    */
   "imo": string;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export interface VesselsPositionByImoParams {
@@ -122,7 +188,12 @@ export interface VesselsPositionByImoParams {
    * 7-digit IMO number, 9-digit MMSI, or shipid:<id>
    */
   "imo": string;
-  undefined?: string;
+  /**
+   * Serve a stored answer only when it was read at most this many seconds ago (0 to
+   * 86400); older, the site is read again. 0 is refresh=true. Any other value is 400
+   * invalid_max_age
+   */
+  "max_age"?: number;
 }
 
 export declare class MarinetrafficClient {
@@ -141,9 +212,17 @@ export declare class MarinetrafficClient {
    *     or "NLRTM"
    *   limit (integer): Rows in one page, 1 to 200 (default 50)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   ports(params?: PortsParams): Promise<Record<string, any>>;
   /**
@@ -156,7 +235,9 @@ export declare class MarinetrafficClient {
    * Parameters:
    *   port (string, required): UN/LOCODE (e.g. NLRTM) or MarineTraffic port id (e.g.
    *     2036, the port_id of /ports)
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   portsByPort(params: PortsByPortParams): Promise<Record<string, any>>;
   /**
@@ -178,9 +259,17 @@ export declare class MarinetrafficClient {
    *     vessels stopped or moored
    *   limit (integer): Rows in one page, 1 to 200 (default 50)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   portsVesselsByPort(params: PortsVesselsByPortParams): Promise<Record<string, any>>;
   /**
@@ -200,7 +289,9 @@ export declare class MarinetrafficClient {
    *     UN/LOCODE (kind=port)
    *   kind (string): what to resolve the text to: vessel or port. One of: vessel, port
    *   nearby (integer): kind=port: how many nearby vessels to include (0 to 50)
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   track(params?: TrackParams): Promise<Record<string, any>>;
   /**
@@ -215,9 +306,17 @@ export declare class MarinetrafficClient {
    *   query (string): vessel name (at least 3 characters), IMO number or MMSI
    *   limit (integer): Rows in one page, 1 to 200 (default 50)
    *   offset (integer): Rows to skip before the page starts (default 0)
-   *   undefined (string)
-   *   undefined (string)
-   *   undefined (string)
+   *   fields (string): Row fields to keep in a list answer, comma separated (at most
+   *     50). A dot reaches into an object, or into each object of an array (venue.city).
+   *     A name no row has is a 400 that lists the fields a row has
+   *   cursor (string): pagination.next_cursor of the previous page, sent with the same
+   *     other params: the next page of the same stored copy of the list, so a walk never
+   *     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+   *     for other params is 400 invalid_cursor; a copy that is gone is 410
+   *     cursor_expired (start again without cursor)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   vessels(params?: VesselsParams): Promise<Record<string, any>>;
   /**
@@ -231,7 +330,9 @@ export declare class MarinetrafficClient {
    * Parameters:
    *   imo (string, required): 7-digit IMO number, 9-digit MMSI, or shipid:<id> (the
    *     `ref` of a list row, for vessels with no IMO)
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   vesselsByImo(params: VesselsByImoParams): Promise<Record<string, any>>;
   /**
@@ -244,7 +345,9 @@ export declare class MarinetrafficClient {
    *
    * Parameters:
    *   imo (string, required): 7-digit IMO number, 9-digit MMSI, or shipid:<id>
-   *   undefined (string)
+   *   max_age (integer): Serve a stored answer only when it was read at most this many
+   *     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+   *     other value is 400 invalid_max_age
    */
   vesselsPositionByImo(params: VesselsPositionByImoParams): Promise<Record<string, any>>;
 }

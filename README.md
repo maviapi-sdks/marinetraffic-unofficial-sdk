@@ -199,9 +199,9 @@ Parameters:
 - `query` (string, optional): port name (at least 3 characters) or UN/LOCODE, e.g. "rotterdam" or "NLRTM". Example: `rotterdam`.
 - `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -263,7 +263,7 @@ Methods: `ports_by_port` (Python, Ruby) · `portsByPort` (JavaScript/TypeScript,
 Parameters:
 
 - `port` (string, required, in the path): UN/LOCODE (e.g. NLRTM) or MarineTraffic port id (e.g. 2036, the port_id of /ports). Example: `NLRTM`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -330,9 +330,9 @@ Parameters:
 - `moving` (string, optional): true for only vessels moving at 1 knot or more, false for only vessels stopped or moored.
 - `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -415,7 +415,7 @@ Parameters:
 - `query` (string, optional): vessel name, IMO or MMSI (kind=vessel), or port name or UN/LOCODE (kind=port). Example: `ever given`.
 - `kind` (string, optional): what to resolve the text to: vessel or port. One of: `vessel`, `port`. Example: `vessel`.
 - `nearby` (integer, optional): kind=port: how many nearby vessels to include (0 to 50). Example: `10`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -515,9 +515,9 @@ Parameters:
 - `query` (string, optional): vessel name (at least 3 characters), IMO number or MMSI. Example: `ever given`.
 - `limit` (integer, optional): Rows in one page, 1 to 200 (default 50).
 - `offset` (integer, optional): Rows to skip before the page starts (default 0).
-- `undefined` (string, optional)
-- `undefined` (string, optional)
-- `undefined` (string, optional)
+- `fields` (string, optional): Row fields to keep in a list answer, comma separated (at most 50). A dot reaches into an object, or into each object of an array (venue.city). A name no row has is a 400 that lists the fields a row has.
+- `cursor` (string, optional): pagination.next_cursor of the previous page, sent with the same other params: the next page of the same stored copy of the list, so a walk never skips or repeats a row when the cache refreshes or the site reorders. A cursor for other params is 400 invalid_cursor; a copy that is gone is 410 cursor_expired (start again without cursor).
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -589,7 +589,7 @@ Methods: `vessels_by_imo` (Python, Ruby) · `vesselsByImo` (JavaScript/TypeScrip
 Parameters:
 
 - `imo` (string, required, in the path): 7-digit IMO number, 9-digit MMSI, or shipid:<id> (the `ref` of a list row, for vessels with no IMO). Example: `9811000`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
@@ -641,7 +641,7 @@ Methods: `vessels_position_by_imo` (Python, Ruby) · `vesselsPositionByImo` (Jav
 Parameters:
 
 - `imo` (string, required, in the path): 7-digit IMO number, 9-digit MMSI, or shipid:<id>. Example: `9811000`.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>

@@ -78,9 +78,17 @@ func New(apiKey string) *Client {
 //     or "NLRTM"
 //   - limit (integer): Rows in one page, 1 to 200 (default 50)
 //   - offset (integer): Rows to skip before the page starts (default 0)
-//   - undefined (string)
-//   - undefined (string)
-//   - undefined (string)
+//   - fields (string): Row fields to keep in a list answer, comma separated (at most
+//     50). A dot reaches into an object, or into each object of an array (venue.city).
+//     A name no row has is a 400 that lists the fields a row has
+//   - cursor (string): pagination.next_cursor of the previous page, sent with the same
+//     other params: the next page of the same stored copy of the list, so a walk never
+//     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+//     for other params is 400 invalid_cursor; a copy that is gone is 410
+//     cursor_expired (start again without cursor)
+//   - max_age (integer): Serve a stored answer only when it was read at most this many
+//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+//     other value is 400 invalid_max_age
 func (c *Client) Ports(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/ports", params)
 }
@@ -95,7 +103,9 @@ func (c *Client) Ports(ctx context.Context, params Params) (json.RawMessage, err
 //
 //   - port (string, required): UN/LOCODE (e.g. NLRTM) or MarineTraffic port id (e.g.
 //     2036, the port_id of /ports)
-//   - undefined (string)
+//   - max_age (integer): Serve a stored answer only when it was read at most this many
+//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+//     other value is 400 invalid_max_age
 func (c *Client) PortsByPort(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/ports/{port}", params, "port")
 }
@@ -119,9 +129,17 @@ func (c *Client) PortsByPort(ctx context.Context, params Params) (json.RawMessag
 //     vessels stopped or moored
 //   - limit (integer): Rows in one page, 1 to 200 (default 50)
 //   - offset (integer): Rows to skip before the page starts (default 0)
-//   - undefined (string)
-//   - undefined (string)
-//   - undefined (string)
+//   - fields (string): Row fields to keep in a list answer, comma separated (at most
+//     50). A dot reaches into an object, or into each object of an array (venue.city).
+//     A name no row has is a 400 that lists the fields a row has
+//   - cursor (string): pagination.next_cursor of the previous page, sent with the same
+//     other params: the next page of the same stored copy of the list, so a walk never
+//     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+//     for other params is 400 invalid_cursor; a copy that is gone is 410
+//     cursor_expired (start again without cursor)
+//   - max_age (integer): Serve a stored answer only when it was read at most this many
+//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+//     other value is 400 invalid_max_age
 func (c *Client) PortsVesselsByPort(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/ports/{port}/vessels", params, "port")
 }
@@ -143,7 +161,9 @@ func (c *Client) PortsVesselsByPort(ctx context.Context, params Params) (json.Ra
 //     UN/LOCODE (kind=port)
 //   - kind (string): what to resolve the text to: vessel or port. One of: vessel, port
 //   - nearby (integer): kind=port: how many nearby vessels to include (0 to 50)
-//   - undefined (string)
+//   - max_age (integer): Serve a stored answer only when it was read at most this many
+//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+//     other value is 400 invalid_max_age
 func (c *Client) Track(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/track", params)
 }
@@ -160,9 +180,17 @@ func (c *Client) Track(ctx context.Context, params Params) (json.RawMessage, err
 //   - query (string): vessel name (at least 3 characters), IMO number or MMSI
 //   - limit (integer): Rows in one page, 1 to 200 (default 50)
 //   - offset (integer): Rows to skip before the page starts (default 0)
-//   - undefined (string)
-//   - undefined (string)
-//   - undefined (string)
+//   - fields (string): Row fields to keep in a list answer, comma separated (at most
+//     50). A dot reaches into an object, or into each object of an array (venue.city).
+//     A name no row has is a 400 that lists the fields a row has
+//   - cursor (string): pagination.next_cursor of the previous page, sent with the same
+//     other params: the next page of the same stored copy of the list, so a walk never
+//     skips or repeats a row when the cache refreshes or the site reorders. A cursor
+//     for other params is 400 invalid_cursor; a copy that is gone is 410
+//     cursor_expired (start again without cursor)
+//   - max_age (integer): Serve a stored answer only when it was read at most this many
+//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+//     other value is 400 invalid_max_age
 func (c *Client) Vessels(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/vessels", params)
 }
@@ -178,7 +206,9 @@ func (c *Client) Vessels(ctx context.Context, params Params) (json.RawMessage, e
 //
 //   - imo (string, required): 7-digit IMO number, 9-digit MMSI, or shipid:<id> (the
 //     `ref` of a list row, for vessels with no IMO)
-//   - undefined (string)
+//   - max_age (integer): Serve a stored answer only when it was read at most this many
+//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+//     other value is 400 invalid_max_age
 func (c *Client) VesselsByImo(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/vessels/{imo}", params, "imo")
 }
@@ -193,7 +223,9 @@ func (c *Client) VesselsByImo(ctx context.Context, params Params) (json.RawMessa
 // Parameters:
 //
 //   - imo (string, required): 7-digit IMO number, 9-digit MMSI, or shipid:<id>
-//   - undefined (string)
+//   - max_age (integer): Serve a stored answer only when it was read at most this many
+//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+//     other value is 400 invalid_max_age
 func (c *Client) VesselsPositionByImo(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/vessels/{imo}/position", params, "imo")
 }

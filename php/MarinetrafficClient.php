@@ -50,15 +50,23 @@ class MarinetrafficClient
      *     "rotterdam" or "NLRTM"
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function ports(?string $query = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function ports(?string $query = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/ports', ['query' => $query, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/ports', ['query' => $query, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -71,13 +79,15 @@ class MarinetrafficClient
      * Parameters:
      *   $port (string, required): UN/LOCODE (e.g. NLRTM) or MarineTraffic port id (e.g.
      *     2036, the port_id of /ports)
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function portsByPort(string $port, ?string $undefined = null): array
+    public function portsByPort(string $port, ?int $max_age = null): array
     {
-        return $this->get('/ports/{port}', ['port' => $port, undefined => $undefined]);
+        return $this->get('/ports/{port}', ['port' => $port, 'max_age' => $max_age]);
     }
 
     /**
@@ -99,15 +109,23 @@ class MarinetrafficClient
      *     vessels stopped or moored
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function portsVesselsByPort(string $port, ?float $radius_km = null, ?string $vessel_type = null, ?string $moving = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function portsVesselsByPort(string $port, ?float $radius_km = null, ?string $vessel_type = null, ?string $moving = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/ports/{port}/vessels', ['port' => $port, 'radius_km' => $radius_km, 'vessel_type' => $vessel_type, 'moving' => $moving, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/ports/{port}/vessels', ['port' => $port, 'radius_km' => $radius_km, 'vessel_type' => $vessel_type, 'moving' => $moving, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -128,13 +146,15 @@ class MarinetrafficClient
      *   $kind (string): what to resolve the text to: vessel or port. One of: vessel,
      *     port
      *   $nearby (integer): kind=port: how many nearby vessels to include (0 to 50)
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function track(?string $query = null, ?string $kind = null, ?int $nearby = null, ?string $undefined = null): array
+    public function track(?string $query = null, ?string $kind = null, ?int $nearby = null, ?int $max_age = null): array
     {
-        return $this->get('/track', ['query' => $query, 'kind' => $kind, 'nearby' => $nearby, undefined => $undefined]);
+        return $this->get('/track', ['query' => $query, 'kind' => $kind, 'nearby' => $nearby, 'max_age' => $max_age]);
     }
 
     /**
@@ -149,15 +169,23 @@ class MarinetrafficClient
      *   $query (string): vessel name (at least 3 characters), IMO number or MMSI
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
      *   $offset (integer): Rows to skip before the page starts (default 0)
-     *   $undefined (string)
-     *   $undefined (string)
-     *   $undefined (string)
+     *   $fields (string): Row fields to keep in a list answer, comma separated (at most
+     *     50). A dot reaches into an object, or into each object of an array (venue.city).
+     *     A name no row has is a 400 that lists the fields a row has
+     *   $cursor (string): pagination.next_cursor of the previous page, sent with the
+     *     same other params: the next page of the same stored copy of the list, so a walk
+     *     never skips or repeats a row when the cache refreshes or the site reorders. A
+     *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
+     *     cursor_expired (start again without cursor)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function vessels(?string $query = null, ?int $limit = null, ?int $offset = null, ?string $undefined = null, ?string $undefined = null, ?string $undefined = null): array
+    public function vessels(?string $query = null, ?int $limit = null, ?int $offset = null, ?string $fields = null, ?string $cursor = null, ?int $max_age = null): array
     {
-        return $this->get('/vessels', ['query' => $query, 'limit' => $limit, 'offset' => $offset, undefined => $undefined, undefined => $undefined, undefined => $undefined]);
+        return $this->get('/vessels', ['query' => $query, 'limit' => $limit, 'offset' => $offset, 'fields' => $fields, 'cursor' => $cursor, 'max_age' => $max_age]);
     }
 
     /**
@@ -171,13 +199,15 @@ class MarinetrafficClient
      * Parameters:
      *   $imo (string, required): 7-digit IMO number, 9-digit MMSI, or shipid:<id> (the
      *     `ref` of a list row, for vessels with no IMO)
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function vesselsByImo(string $imo, ?string $undefined = null): array
+    public function vesselsByImo(string $imo, ?int $max_age = null): array
     {
-        return $this->get('/vessels/{imo}', ['imo' => $imo, undefined => $undefined]);
+        return $this->get('/vessels/{imo}', ['imo' => $imo, 'max_age' => $max_age]);
     }
 
     /**
@@ -190,13 +220,15 @@ class MarinetrafficClient
      *
      * Parameters:
      *   $imo (string, required): 7-digit IMO number, 9-digit MMSI, or shipid:<id>
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function vesselsPositionByImo(string $imo, ?string $undefined = null): array
+    public function vesselsPositionByImo(string $imo, ?int $max_age = null): array
     {
-        return $this->get('/vessels/{imo}/position', ['imo' => $imo, undefined => $undefined]);
+        return $this->get('/vessels/{imo}/position', ['imo' => $imo, 'max_age' => $max_age]);
     }
 
     /**
