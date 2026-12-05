@@ -45,6 +45,10 @@ class MarinetrafficClient
      *
      * Each successful request uses 5 credits.
      *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
+     *
      * Parameters:
      *   $query (string): port name (at least 3 characters) or UN/LOCODE, e.g.
      *     "rotterdam" or "NLRTM"
@@ -59,8 +63,9 @@ class MarinetrafficClient
      *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
      *     cursor_expired (start again without cursor)
      *   $max_age (integer): Serve a stored answer only when it was read at most this
-     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
-     *     Any other value is 400 invalid_max_age
+     *     many seconds ago (0 to 86400); older, the site is read again. Without it a
+     *     stored answer is served up to the operation's x-maviapi-stored-for seconds old.
+     *     0 is refresh=true. Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
@@ -76,12 +81,17 @@ class MarinetrafficClient
      *
      * Each successful request uses 5 credits.
      *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
+     *
      * Parameters:
      *   $port (string, required): UN/LOCODE (e.g. NLRTM) or MarineTraffic port id (e.g.
      *     2036, the port_id of /ports)
      *   $max_age (integer): Serve a stored answer only when it was read at most this
-     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
-     *     Any other value is 400 invalid_max_age
+     *     many seconds ago (0 to 86400); older, the site is read again. Without it a
+     *     stored answer is served up to the operation's x-maviapi-stored-for seconds old.
+     *     0 is refresh=true. Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
@@ -98,6 +108,10 @@ class MarinetrafficClient
      * false only if part of the area could not be read.
      *
      * Each successful request uses 5 credits.
+     *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
      *
      * Parameters:
      *   $port (string, required): UN/LOCODE (e.g. NLRTM) or MarineTraffic port id
@@ -118,8 +132,9 @@ class MarinetrafficClient
      *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
      *     cursor_expired (start again without cursor)
      *   $max_age (integer): Serve a stored answer only when it was read at most this
-     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
-     *     Any other value is 400 invalid_max_age
+     *     many seconds ago (0 to 86400); older, the site is read again. Without it a
+     *     stored answer is served up to the operation's x-maviapi-stored-for seconds old.
+     *     0 is refresh=true. Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
@@ -140,6 +155,10 @@ class MarinetrafficClient
      *
      * Each successful request uses 5 credits.
      *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
+     *
      * Parameters:
      *   $query (string): vessel name, IMO or MMSI (kind=vessel), or port name or
      *     UN/LOCODE (kind=port)
@@ -147,8 +166,9 @@ class MarinetrafficClient
      *     port
      *   $nearby (integer): kind=port: how many nearby vessels to include (0 to 50)
      *   $max_age (integer): Serve a stored answer only when it was read at most this
-     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
-     *     Any other value is 400 invalid_max_age
+     *     many seconds ago (0 to 86400); older, the site is read again. Without it a
+     *     stored answer is served up to the operation's x-maviapi-stored-for seconds old.
+     *     0 is refresh=true. Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
@@ -165,6 +185,10 @@ class MarinetrafficClient
      *
      * Each successful request uses 5 credits.
      *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
+     *
      * Parameters:
      *   $query (string): vessel name (at least 3 characters), IMO number or MMSI
      *   $limit (integer): Rows in one page, 1 to 200 (default 50)
@@ -178,8 +202,9 @@ class MarinetrafficClient
      *     cursor for other params is 400 invalid_cursor; a copy that is gone is 410
      *     cursor_expired (start again without cursor)
      *   $max_age (integer): Serve a stored answer only when it was read at most this
-     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
-     *     Any other value is 400 invalid_max_age
+     *     many seconds ago (0 to 86400); older, the site is read again. Without it a
+     *     stored answer is served up to the operation's x-maviapi-stored-for seconds old.
+     *     0 is refresh=true. Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
@@ -196,12 +221,17 @@ class MarinetrafficClient
      *
      * Each successful request uses 5 credits.
      *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
+     *
      * Parameters:
      *   $imo (string, required): 7-digit IMO number, 9-digit MMSI, or shipid:<id> (the
      *     `ref` of a list row, for vessels with no IMO)
      *   $max_age (integer): Serve a stored answer only when it was read at most this
-     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
-     *     Any other value is 400 invalid_max_age
+     *     many seconds ago (0 to 86400); older, the site is read again. Without it a
+     *     stored answer is served up to the operation's x-maviapi-stored-for seconds old.
+     *     0 is refresh=true. Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
@@ -218,11 +248,16 @@ class MarinetrafficClient
      *
      * Each successful request uses 5 credits.
      *
+     * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+     * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+     * `max_age=0` to read the site now.
+     *
      * Parameters:
      *   $imo (string, required): 7-digit IMO number, 9-digit MMSI, or shipid:<id>
      *   $max_age (integer): Serve a stored answer only when it was read at most this
-     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
-     *     Any other value is 400 invalid_max_age
+     *     many seconds ago (0 to 86400); older, the site is read again. Without it a
+     *     stored answer is served up to the operation's x-maviapi-stored-for seconds old.
+     *     0 is refresh=true. Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */

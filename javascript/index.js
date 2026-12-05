@@ -35,6 +35,10 @@ export class MarinetrafficClient {
    * At most about 12 matches.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   ports(params = {}) {
     return this.request("/ports", params, []);
@@ -46,6 +50,10 @@ export class MarinetrafficClient {
    * one-paragraph summary.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   portsByPort(params) {
     return this.request("/ports/{port}", params, ["port"]);
@@ -59,6 +67,10 @@ export class MarinetrafficClient {
    * false only if part of the area could not be read.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   portsVesselsByPort(params) {
     return this.request("/ports/{port}/vessels", params, ["port"]);
@@ -75,6 +87,10 @@ export class MarinetrafficClient {
    * ambiguous, with the candidates listed in the error.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   track(params = {}) {
     return this.request("/track", params, []);
@@ -87,6 +103,10 @@ export class MarinetrafficClient {
    * At most 12 matches; use a fuller name or the IMO/MMSI to reach a specific vessel.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   vessels(params = {}) {
     return this.request("/vessels", params, []);
@@ -99,6 +119,10 @@ export class MarinetrafficClient {
    * Build year is not public and is not returned.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   vesselsByImo(params) {
     return this.request("/vessels/{imo}", params, ["imo"]);
@@ -111,6 +135,10 @@ export class MarinetrafficClient {
    * Arrival time is actual once arrived, else estimated.
    *
    * Each successful request uses 5 credits.
+   *
+   * An answer is kept up to 6 hours and given again to the same request; `age` (or the
+   * `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+   * `max_age=0` to read the site now.
    */
   vesselsPositionByImo(params) {
     return this.request("/vessels/{imo}/position", params, ["imo"]);

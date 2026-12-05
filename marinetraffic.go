@@ -72,6 +72,10 @@ func New(apiKey string) *Client {
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - query (string): port name (at least 3 characters) or UN/LOCODE, e.g. "rotterdam"
@@ -87,8 +91,9 @@ func New(apiKey string) *Client {
 //     for other params is 400 invalid_cursor; a copy that is gone is 410
 //     cursor_expired (start again without cursor)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) Ports(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/ports", params)
 }
@@ -99,13 +104,18 @@ func (c *Client) Ports(ctx context.Context, params Params) (json.RawMessage, err
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - port (string, required): UN/LOCODE (e.g. NLRTM) or MarineTraffic port id (e.g.
 //     2036, the port_id of /ports)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) PortsByPort(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/ports/{port}", params, "port")
 }
@@ -117,6 +127,10 @@ func (c *Client) PortsByPort(ctx context.Context, params Params) (json.RawMessag
 // false only if part of the area could not be read.
 //
 // Each successful request uses 5 credits.
+//
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
 //
 // Parameters:
 //
@@ -138,8 +152,9 @@ func (c *Client) PortsByPort(ctx context.Context, params Params) (json.RawMessag
 //     for other params is 400 invalid_cursor; a copy that is gone is 410
 //     cursor_expired (start again without cursor)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) PortsVesselsByPort(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/ports/{port}/vessels", params, "port")
 }
@@ -155,6 +170,10 @@ func (c *Client) PortsVesselsByPort(ctx context.Context, params Params) (json.Ra
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - query (string): vessel name, IMO or MMSI (kind=vessel), or port name or
@@ -162,8 +181,9 @@ func (c *Client) PortsVesselsByPort(ctx context.Context, params Params) (json.Ra
 //   - kind (string): what to resolve the text to: vessel or port. One of: vessel, port
 //   - nearby (integer): kind=port: how many nearby vessels to include (0 to 50)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) Track(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/track", params)
 }
@@ -174,6 +194,10 @@ func (c *Client) Track(ctx context.Context, params Params) (json.RawMessage, err
 // At most 12 matches; use a fuller name or the IMO/MMSI to reach a specific vessel.
 //
 // Each successful request uses 5 credits.
+//
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
 //
 // Parameters:
 //
@@ -189,8 +213,9 @@ func (c *Client) Track(ctx context.Context, params Params) (json.RawMessage, err
 //     for other params is 400 invalid_cursor; a copy that is gone is 410
 //     cursor_expired (start again without cursor)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) Vessels(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/vessels", params)
 }
@@ -202,13 +227,18 @@ func (c *Client) Vessels(ctx context.Context, params Params) (json.RawMessage, e
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - imo (string, required): 7-digit IMO number, 9-digit MMSI, or shipid:<id> (the
 //     `ref` of a list row, for vessels with no IMO)
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) VesselsByImo(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/vessels/{imo}", params, "imo")
 }
@@ -220,12 +250,17 @@ func (c *Client) VesselsByImo(ctx context.Context, params Params) (json.RawMessa
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - imo (string, required): 7-digit IMO number, 9-digit MMSI, or shipid:<id>
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) VesselsPositionByImo(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/vessels/{imo}/position", params, "imo")
 }
